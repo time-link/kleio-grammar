@@ -1,0 +1,40 @@
+kleio$sources-structure.yaml/prefix=lousa/translations=1
+
+* fonte: baptisms 1714, sao silvestre da lousa
+
+fonte$bapt1714/loc=arquivo da universidade de coimbra/tipo=bapt/obs=freguesia de sao silvestre da lousa%freguesia da Lousa
+
+   bap$b1714-1/6/1/1714/fl.117v./igreja de sao silvestre/joao lopes serra(padre)/obs=com licenca do padre manuel lopes serra
+
+      celebrante$joao lopes serra/id=b1714-1-per1-2
+         ls$profissao/padre
+
+      n$filipa/f/id=b1714-1-per1
+         ls$nome/constanca/obs="segundo um assento na margem: a mae mudou o nome de Filipa em Constancia"
+
+         pn$joao de almeida/id=b1714-1-per2
+            ls$morada/vila da lousa%lousa vila
+            ls$freguesia/lousa
+
+         mn$maria antonia/id=b1714-1-per3
+
+         pad$joao de arruda frazao/id=b1714-1-per4/mesmo_que=b1714-2-per9
+            ls$morada/vila da lousa
+            #cargo: vereador em 1716
+
+         mad$escolastica monteira/id=b1714-1-per5
+            ls$titulo/licenciado
+
+   bap$b1714-2/12/1/1714/fl.117v./igreja de sao silvestre/manuel lopes serra(padre)
+
+      n$francisca/f/id=b1714-2-per1
+
+         pn$antonio ferreira/id=b1714-2-per2
+            ls$morada/espinheiro
+
+         mn$leonarda francisca/id=b1714-2-per3
+
+         pad$joao de arruda frazao/id=b1714-2-per9
+
+WARNING: deprecated form "xpto" ignored
+1  warnings.
