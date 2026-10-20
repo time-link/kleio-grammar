@@ -5,14 +5,50 @@ Everything needed to add Kleio to
 `.kleio` / `.cli` files are detected and ` ```kleio ` fenced blocks are
 highlighted on GitHub.
 
-Status of the prerequisites verified on 2026-10-16:
+## STATUS (2026-10-20): prepared, held pending usage evidence
 
-- ✅ No language named/aliased `kleio` in `languages.yml`
-- ✅ Extensions `.kleio` and `.cli` are **unclaimed** (no conflicts, no
-      heuristics needed)
-- ✅ Proposed color `#5c7f81` is unused
-- ✅ Grammar in its own repo (this repo), MIT licensed (Linguist requirement)
-- ⚠️ **Usage evidence is the gating requirement** — see below.
+- ✅ Grammar repo live: https://github.com/time-link/kleio-grammar (MIT)
+- ✅ Complete PR branch built with the official pipeline (Docker
+  `grammar-compiler`, `licensed`, `sort-submodules`, `update-ids`):
+  **`joaquimrcarvalho/linguist` branch `kleio-language`** (commit
+  `42fd0eb`) — languages.yml entry (language_id 1013388658), grammar
+  submodule, grammars.yml registration, license cache, vendor/README.md
+  line, `samples/Kleio/sample.cli`.
+- ⛔ **Not opened** — usage evidence fails Linguist's popularity bar
+  ("hundreds of repositories", dominant users/orgs discounted):
+
+  | Query | Files | Distinct repos |
+  | --- | --- | --- |
+  | `extension:cli "fonte$"` | 1,160 | ~13 |
+  | — in joaquimrcarvalho repos | ~794 | 10 |
+  | — outside the account | 366 | 3 (all `time-link` org) |
+  | `extension:kleio` | 7 | few |
+
+- ▶️ **To open when usage grows** (external repos in the hundreds):
+  verify counts with the queries above, then:
+
+  ```bash
+  gh pr create --repo github-linguist/linguist \
+    --head joaquimrcarvalho:kleio-language \
+    --title "Add Kleio language" \
+    --body-file docs/linguist-pr-body.md
+  ```
+
+  (PR body prepared in [linguist-pr-body.md](linguist-pr-body.md); update
+  the search-result counts before opening.)
+
+## How the branch was built (for reference / rebuild)
+
+1. `git clone --depth 1 https://github.com/github-linguist/linguist.git`
+2. Fork on GitHub; `git remote add origin <fork>`
+3. Branch `kleio-language`; add the `languages.yml` entry (below), no id
+4. `script/add-grammar https://github.com/time-link/kleio-grammar`
+   (needs Docker + Ruby ≥ 3.1 + `brew install cmake`; with system Ruby
+   only the Docker part succeeds — finish with `bundle exec licensed
+   cache -c vendor/licenses/config.yml`, add the vendor/README.md line,
+   `script/sort-submodules`)
+5. `cp samples/sample.cli samples/Kleio/sample.cli`
+6. `script/update-ids` (generated `language_id: 1013388658`)
 
 ## 1. languages.yml entry
 
