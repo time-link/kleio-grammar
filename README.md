@@ -1,5 +1,8 @@
 # Kleio TextMate Grammar
 
+> [!TIP]
+> Part of **[Timelink](https://github.com/time-link/timelink-py)** — docs: <https://time-link.github.io/timelink-docs/> · translator: [timelink-kleio](https://github.com/time-link/timelink-kleio) · VS Code extension: [timelink-vscode](https://github.com/time-link/timelink-vscode)
+
 TextMate/VSCode grammar for [Kleio notation](https://time-link.github.io/timelink-docs/),
 the source-transcription language of the
 [Timelink](https://github.com/time-link) system for historical research
